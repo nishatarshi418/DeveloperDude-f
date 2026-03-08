@@ -1,10 +1,5 @@
-
 @import "tailwindcss";
-@plugin "daisyui";
 
-
-/* Custom CSS */
-body {
-  display: flex;
-  user-select: none;
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
 }

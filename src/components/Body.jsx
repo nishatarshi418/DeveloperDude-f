@@ -1,97 +1,88 @@
-// import { Outlet, useNavigate } from 'react-router-dom';
-
-// import Navbar from '../components/Navbar'
-// import Footer from '../components/Footer';
-// import { BASE_URL } from '../utils/constants';
-// import { useDispatch } from 'react-redux';
-// import { addUser } from '../utils/userSlice';
-// import { useEffect } from 'react';
+// import React from "react";
+// import Navbar from "./Navbar";
+// import { Navigate, Outlet, useNavigate } from "react-router-dom";
+// import Footer from "./Footer";
+// import { BASE_URL } from "../utils/constant";
+// import { useDispatch, useSelector } from "react-redux";
+// import { addUser } from "../utils/userSlice";
+// import { useEffect } from "react";
 // import axios from "axios";
-
-
 
 // const Body = () => {
 //   const dispatch = useDispatch();
 //   const navigate = useNavigate();
+//   const userData = useSelector((store) => store.data);
 
+//   const fetchUser = async () => {
+//     if (userData) return;
 
-//   const fetchUser = async () =>{
-//     if(userData) return;
-  
-//     try{
-//     const user = await axios.get(BASE_URL + "/profile/view" ,
-//        {withCredentials:true,});
-//       dispatch(addUser())
-//       }catch(err){
-//         if(err.status === 401){
-//            navigate("/login")
-//         }
-      
-//         console.error(err);
+//     try {
+//       const user = await axios.get(BASE_URL + "/profile/view", {
+//         withCredentials: true,
+//       });
+//       dispatch(addUser(res.data));
+//     } catch (err) {
+//       if (err.status === 401) {
+//         navigate("/login");
 //       }
-//   }
+//       navigate("/login");
+//       console.error(err);
+//     }
+//   };
 
-//   useEffect(()=>{
-//      fetchUser();
-
-//   },[])
+//   useEffect(() => {
+//     if (!userData) {
+//       fetchUser();
+//     }
+//   }, []);
 
 //   return (
 //     <div>
-//        <Navbar/>
-//        <Outlet/>
-      
-//        <Footer/>
-
+//       <Navbar />
+//       <Outlet />
+//       <Footer />
 //     </div>
-   
-    
-      
-//   )
-// }
+//   );
+// };
 
 // export default Body;
 
 
-import { Outlet, useNavigate } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import { BASE_URL } from '../utils/constants';
-import { useDispatch, useSelector } from 'react-redux';
-import { addUser } from '../utils/userSlice';
-import { useEffect } from 'react';
-import axios from 'axios';
+import React, { useEffect } from "react";
+import Navbar from "./Navbar";
+import { Outlet, useNavigate } from "react-router-dom";
+import Footer from "./Footer";
+import { BASE_URL } from "../utils/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { addUser } from "../utils/userSlice";
+import axios from "axios";
 
 const Body = () => {
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const userData = useSelector(store => store.user);
+  const userData = useSelector((store) => store.user);
 
   const fetchUser = async () => {
-
     if (userData) return;
 
     try {
-      const res = await axios.get(
-        BASE_URL + "/profile/view",
-        { withCredentials: true }
-      );
+      const res = await axios.get(BASE_URL + "/profile/view", {
+        withCredentials: true,
+      });
 
       dispatch(addUser(res.data));
-
     } catch (err) {
-
       if (err.response?.status === 401) {
         navigate("/login");
       }
-
       console.error(err);
     }
   };
 
   useEffect(() => {
-    fetchUser();
+    if (!userData) {
+      fetchUser();
+    }
   }, []);
 
   return (
